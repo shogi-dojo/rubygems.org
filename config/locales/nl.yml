@@ -909,6 +909,7 @@ nl:
       required_rubygems_version: Required Rubygems Version
       requires_mfa:
       released_with_mfa:
+      spinel_compatible:
       links:
         badge: Badge
         bugs: Bug-tracker

@@ -1004,6 +1004,7 @@ es:
       required_rubygems_version: Versión de Rubygems requerida
       requires_mfa: Nuevas versiones requieren AMF
       released_with_mfa: Versión publicada con AMF
+      spinel_compatible:
       links:
         badge: Badge
         bugs: Seguimiento de Bugs

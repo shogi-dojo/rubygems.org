@@ -910,6 +910,7 @@ zh-TW:
       required_rubygems_version: RubyGems 版本需求
       requires_mfa: 新版本需要 MFA
       released_with_mfa: 使用 MFA 發布的版本
+      spinel_compatible:
       links:
         badge: 徽章
         bugs: Bug 追蹤

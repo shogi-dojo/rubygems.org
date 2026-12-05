@@ -916,6 +916,7 @@ en:
       required_rubygems_version: Required Rubygems Version
       requires_mfa: New versions require MFA
       released_with_mfa: Version published with MFA
+      spinel_compatible: Spinel-compatible
       links:
         badge: Badge
         bugs: Bug Tracker

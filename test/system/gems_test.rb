@@ -181,4 +181,32 @@ class GemsSystemTest < ApplicationSystemTestCase
     assert_no_text "NEW VERSIONS REQUIRE MFA"
     assert_no_text "VERSION PUBLISHED WITH MFA"
   end
+
+  test "shows Spinel-compatible line linked to CI when spinel_verified and spinel_ci_uri are set" do
+    ci_uri = "https://github.com/shogi-dojo/telethon.rb/actions/workflows/spinel.yml"
+    @version.update_attribute :metadata, { "spinel_verified" => "2026.11.29", "spinel_ci_uri" => ci_uri }
+
+    visit rubygem_path(@rubygem.slug)
+
+    assert_text "SPINEL-COMPATIBLE: 2026.11.29"
+    assert_link "2026.11.29", href: ci_uri
+  end
+
+  test "shows Spinel-compatible line without link when only spinel_verified is set" do
+    @version.update_attribute :metadata, { "spinel_verified" => "2026.11.29" }
+
+    visit rubygem_path(@rubygem.slug)
+
+    assert_text "SPINEL-COMPATIBLE: 2026.11.29"
+    assert_no_link "2026.11.29"
+  end
+
+  test "does not show Spinel-compatible line when unset on viewed version" do
+    @version.update_attribute :metadata, { "spinel_verified" => "2026.11.29" }
+    create(:version, rubygem: @rubygem, number: "0.1.1", metadata: {})
+
+    visit rubygem_version_path(@rubygem.slug, "0.1.1")
+
+    assert_no_text "SPINEL-COMPATIBLE"
+  end
 end

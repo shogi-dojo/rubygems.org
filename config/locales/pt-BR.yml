@@ -918,6 +918,7 @@ pt-BR:
       required_rubygems_version: Versão Requerida do RubyGems
       requires_mfa:
       released_with_mfa:
+      spinel_compatible:
       links:
         badge: Badge
         bugs:
