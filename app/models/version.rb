@@ -510,6 +510,16 @@ class Version < ApplicationRecord # rubocop:disable Metrics/ClassLength
     ActiveRecord::Type::Boolean.new.cast(metadata["rubygems_mfa_required"])
   end
 
+  def spinel_verified
+    value = metadata["spinel_verified"]
+    value if value.is_a?(String) && GemValidator::Schema::VALID_SPINEL_VERSION_PATTERN.match?(value)
+  end
+
+  def spinel_ci_uri
+    value = metadata["spinel_ci_uri"]
+    value if value.is_a?(String) && GemValidator::Schema::VALID_URI_PATTERN.match?(value)
+  end
+
   def prerelease?
     !!to_gem_version.prerelease?
   end

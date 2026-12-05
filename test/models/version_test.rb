@@ -1630,6 +1630,36 @@ class VersionTest < ActiveSupport::TestCase
     end
   end
 
+  context "#spinel_verified" do
+    should "return the tag when valid" do
+      version = build(:version, metadata: { "spinel_verified" => "2026.11.29" })
+
+      assert_equal "2026.11.29", version.spinel_verified
+    end
+
+    should "return nil when unset or invalid" do
+      assert_nil build(:version, metadata: {}).spinel_verified
+      assert_nil build(:version, metadata: { "spinel_verified" => "" }).spinel_verified
+      assert_nil build(:version, metadata: { "spinel_verified" => "latest" }).spinel_verified
+      assert_nil build(:version, metadata: { "spinel_verified" => "2026-11-29" }).spinel_verified
+    end
+  end
+
+  context "#spinel_ci_uri" do
+    should "return the URI when valid" do
+      uri = "https://github.com/shogi-dojo/telethon.rb/actions/workflows/spinel.yml"
+      version = build(:version, metadata: { "spinel_ci_uri" => uri })
+
+      assert_equal uri, version.spinel_ci_uri
+    end
+
+    should "return nil when unset or invalid" do
+      assert_nil build(:version, metadata: {}).spinel_ci_uri
+      assert_nil build(:version, metadata: { "spinel_ci_uri" => "" }).spinel_ci_uri
+      assert_nil build(:version, metadata: { "spinel_ci_uri" => "javascript:alert(1)" }).spinel_ci_uri
+    end
+  end
+
   private
 
   def derived_abi(required_ruby_version, platform: "x86_64-linux")
