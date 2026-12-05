@@ -281,6 +281,42 @@ class GemValidator::InvalidGemspecTest < Minitest::Test
     end
   end
 
+  def test_accept_spinel_verified_metadata
+    @valid_gemspec.metadata = { "spinel_verified" => "2026.11.29" }
+
+    assert_valid_gemspec @valid_gemspec
+    assert_valid_gemspec_yaml @valid_gemspec.to_yaml
+  end
+
+  def test_reject_spinel_verified_invalid_format
+    %w[latest 2026-11-29 v2026.11.29 2026.1.2].each do |bad_tag|
+      @valid_gemspec.metadata = { "spinel_verified" => bad_tag }
+
+      assert_valid_gemspec @valid_gemspec
+      assert_raises GemValidator::Package::InvalidGemspec do
+        GemValidator::Package.validate_gemspec_yaml @valid_gemspec.to_yaml
+      end
+    end
+  end
+
+  def test_accept_spinel_ci_uri_metadata
+    @valid_gemspec.metadata = { "spinel_ci_uri" => "https://github.com/shogi-dojo/telethon.rb/actions/workflows/spinel.yml" }
+
+    assert_valid_gemspec @valid_gemspec
+    assert_valid_gemspec_yaml @valid_gemspec.to_yaml
+  end
+
+  def test_reject_spinel_ci_uri_invalid_uri
+    ["not-a-uri", "javascript:alert(1)", "ftp://example.com/ci"].each do |bad_uri|
+      @valid_gemspec.metadata = { "spinel_ci_uri" => bad_uri }
+
+      assert_valid_gemspec @valid_gemspec
+      assert_raises GemValidator::Package::InvalidGemspec do
+        GemValidator::Package.validate_gemspec_yaml @valid_gemspec.to_yaml
+      end
+    end
+  end
+
   def test_reject_nil_license
     @valid_gemspec.licenses = nil
 
