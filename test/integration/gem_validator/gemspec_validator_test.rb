@@ -289,7 +289,7 @@ class GemValidator::InvalidGemspecTest < Minitest::Test
   end
 
   def test_reject_spinel_verified_invalid_format
-    %w[latest 2026-11-29 v2026.11.29 2026.1.2].each do |bad_tag|
+    %w[latest 2026-11-29 v2026.11.29 2026.1.2 2026.13.01 2026.11.32].each do |bad_tag|
       @valid_gemspec.metadata = { "spinel_verified" => bad_tag }
 
       assert_valid_gemspec @valid_gemspec

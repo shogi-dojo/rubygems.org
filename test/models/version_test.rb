@@ -1642,6 +1642,7 @@ class VersionTest < ActiveSupport::TestCase
       assert_nil build(:version, metadata: { "spinel_verified" => "" }).spinel_verified
       assert_nil build(:version, metadata: { "spinel_verified" => "latest" }).spinel_verified
       assert_nil build(:version, metadata: { "spinel_verified" => "2026-11-29" }).spinel_verified
+      assert_nil build(:version, metadata: { "spinel_verified" => "2026.13.01" }).spinel_verified
     end
   end
 

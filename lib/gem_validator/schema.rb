@@ -4,7 +4,7 @@
 module GemValidator::Schema # rubocop:disable Metrics/ModuleLength
   VALID_URI_PATTERN = %r{\Ahttps?://([^\s:@]+:[^\s:@]*@)?[A-Za-z\d-]+(\.[A-Za-z\d-]+)+\.?(:\d{1,5})?([/?]\S*)?\z}
   VALID_VERSION_PATTERN = /\A([0-9]+(?>\.[0-9a-zA-Z]+)*(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?)?\z/
-  VALID_SPINEL_VERSION_PATTERN = /\A\d{4}\.\d{2}\.\d{2}\z/
+  VALID_SPINEL_VERSION_PATTERN = /\A\d{4}\.(0[1-9]|1[0-2])\.(0[1-9]|[12]\d|3[01])\z/
 
   METADATA_LINK = {
     "type" => "string",

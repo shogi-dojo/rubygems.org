@@ -54,8 +54,8 @@
       <span class="uppercase font-semibold"><%= t("rubygems.aside.spinel_compatible") %></span>:
       <% if @latest_version.spinel_ci_uri %>
         <%= link_to @latest_version.spinel_verified, @latest_version.spinel_ci_uri,
-              class: "text-orange-700 dark:text-orange-400 hover:underline",
-              rel: "nofollow noopener", target: "_blank" %>
+              class: "text-orange-500 dark:text-orange-400 hover:underline",
+              rel: "nofollow" %>
       <% else %>
         <%= @latest_version.spinel_verified %>
       <% end %>
